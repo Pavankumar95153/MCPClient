@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class MCPClientController {
     private final ChatClient chatClient;
 
-    public MCPClientController(ChatClient.Builder chatClientBuilder, ToolCallbackProvider toolCallbackProvider){
+    public MCPClientController(ChatClient.Builder chatClientBuilder,
+                               ToolCallbackProvider toolCallbackProvider){
         this.chatClient = chatClientBuilder.defaultToolCallbacks(toolCallbackProvider)
                 .defaultAdvisors(new SimpleLoggerAdvisor()).build();
     }
